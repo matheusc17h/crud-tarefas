@@ -1,0 +1,19 @@
+{
+  "name": "desafio-1-node",
+  "type": "module",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "csv-parser": "^3.2.0",
+    "node-fetch": "^3.3.2",
+    "p-limit": "^7.1.1"
+  }
+}
