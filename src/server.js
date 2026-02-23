@@ -26,15 +26,15 @@ async function readRequestBody(req) {
 const server = http.createServer(async (req, res) => {
   const { method, url } = req;
 
-  // =====================
-  // Listar todas as tasks
+
+  // Listar 
   if (method === "GET" && url === "/tasks") {
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify(tasks));
   }
 
-  // =====================
-  // Criar uma nova task
+
+  // Criar
   if (method === "POST" && url === "/tasks") {
     try {
       const body = await readRequestBody(req);
@@ -89,7 +89,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // =====================
-  // Atualizar parcialmente uma task
+  // Edita
   if (method === "PATCH" && url.startsWith("/tasks/")) {
     const taskId = url.split("/")[2];
     const taskIndex = tasks.findIndex(t => t.id === taskId);
@@ -119,7 +119,7 @@ const server = http.createServer(async (req, res) => {
   }
 
   // =====================
-  // Remover uma task
+  // Deleta
   if (method === "DELETE" && url.startsWith("/tasks/")) {
     const taskId = url.split("/")[2];
     const taskIndex = tasks.findIndex(t => t.id === taskId);
@@ -142,3 +142,4 @@ const server = http.createServer(async (req, res) => {
 server.listen(3370, () => {
   console.log("Servidor rodando em http://localhost:3370");
 });
+
